@@ -4,6 +4,10 @@ namespace Ksfraser\Amortizations\Api;
 class MarketResponse {
     public $success;
     public $marketData;
+    public $marketRates;
+    public $comparison;
+    public $forecast;
+    public $recommendations;
     public $errors = [];
     public $timestamp;
     public function __construct($data = []) {
@@ -12,12 +16,23 @@ class MarketResponse {
         }
         $this->timestamp = date('c');
     }
-    public function toArray() {
+
+    public static function create(array $marketRates, array $comparison, array $forecast, array $recommendations): self {
+        $r = new self();
+        $r->marketRates = $marketRates;
+        $r->comparison = $comparison;
+        $r->forecast = $forecast;
+        $r->recommendations = $recommendations;
+        return $r;
+    }
+
+    public function toArray(): array {
         return [
-            'success' => $this->success,
-            'marketData' => $this->marketData,
-            'errors' => $this->errors,
-            'timestamp' => $this->timestamp
+            'market_rates' => $this->marketRates,
+            'comparison' => $this->comparison,
+            'forecast' => $this->forecast,
+            'recommendations' => $this->recommendations,
+            'timestamp' => $this->timestamp,
         ];
     }
 }

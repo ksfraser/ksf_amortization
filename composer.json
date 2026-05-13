@@ -36,6 +36,7 @@
                 "vendor-src/ksf_amortization_core/Ksfraser/Amortizations/"
             ],
             "Ksfraser\\Api\\": "src/Ksfraser/Api/",
+            "Ksfraser\\Security\\": "src/Ksfraser/Security/",
             "Ksfraser\\Webhooks\\": "src/Ksfraser/Webhooks/",
             "Ksfraser\\Plugins\\": "src/Ksfraser/Plugins/",
             "Ksfraser\\Localization\\": "src/Ksfraser/Localization/",
