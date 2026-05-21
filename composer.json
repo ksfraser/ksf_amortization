@@ -36,6 +36,7 @@
                 "vendor-src/ksf_amortization_core/Ksfraser/Amortizations/"
             ],
             "Ksfraser\\Api\\": "src/Ksfraser/Api/",
+            "Ksfraser\\Database\\": "src/Ksfraser/Database/",
             "Ksfraser\\Security\\": "src/Ksfraser/Security/",
             "Ksfraser\\Webhooks\\": "src/Ksfraser/Webhooks/",
             "Ksfraser\\Plugins\\": "src/Ksfraser/Plugins/",
@@ -45,7 +46,8 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Tests\\": "tests/"
+            "Tests\\": "tests/",
+            "Ksfraser\\Amortizations\\Tests\\": "tests/"
         }
     },
     "config": {

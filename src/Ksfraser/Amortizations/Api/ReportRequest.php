@@ -9,7 +9,7 @@ class ReportRequest {
     public $reportType;
     public $parameters;
 
-    private static array $validFormats = ['json', 'csv', 'pdf'];
+    const VALID_FORMATS = array('json', 'csv', 'pdf');
 
     public function __construct($data = []) {
         foreach ($data as $key => $value) {
@@ -23,7 +23,7 @@ class ReportRequest {
         $r->annualRate = $data['annual_rate'] ?? null;
         $r->months     = $data['months'] ?? null;
         $format = $data['format'] ?? 'json';
-        $r->format = in_array($format, self::$validFormats, true) ? $format : 'json';
+        $r->format = in_array($format, self::VALID_FORMATS, true) ? $format : 'json';
         return $r;
     }
 

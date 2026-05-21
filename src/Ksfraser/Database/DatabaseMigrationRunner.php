@@ -127,7 +127,7 @@ class DatabaseMigrationRunner
         $migrations = [];
 
         foreach ($files as $file) {
-            if (preg_match('/^migration_\d{14}_\d{3}_.*\.sql$/', $file)) {
+            if (preg_match('/^migration_\d{8}_\d{3}_.+\.sql$/', $file)) {
                 $migrations[] = $file;
             }
         }
@@ -350,7 +350,7 @@ class DatabaseMigrationRunner
         
         $filename = sprintf(
             'migration_%s_%s_%s.sql',
-            date('Ymd', $timestamp) . date('Hi', $timestamp),
+            date('Ymd', $timestamp),
             $version,
             preg_replace('/[^a-z0-9_]/', '_', strtolower($name))
         );
@@ -387,7 +387,7 @@ class DatabaseMigrationRunner
         // Split by semicolon and execute non-empty statements
         $statements = array_filter(
             array_map('trim', explode(';', $sql)),
-            fn($stmt) => !empty($stmt) && !preg_match('/^--/', $stmt)
+            fn($stmt) => !empty($stmt)
         );
 
         foreach ($statements as $statement) {

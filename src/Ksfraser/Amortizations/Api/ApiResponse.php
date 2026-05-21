@@ -2,12 +2,12 @@
 namespace Ksfraser\Amortizations\Api;
 
 class ApiResponse {
-	public bool $success;
-	public string $message;
+	public $success;
+	public $message;
 	public $data;
-	public array $errors;
-	public int $statusCode;
-	public string $timestamp;
+	public $errors;
+	public $statusCode;
+	public $timestamp;
 
 	private function __construct(bool $success, string $message, $data, array $errors, int $statusCode) {
 		$this->success = $success;
