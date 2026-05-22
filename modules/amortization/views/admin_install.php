@@ -1,11 +1,7 @@
 <?php
-// Enable error display for debugging
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
 /**
  * Installation and Status Check View
- * 
+ *
  * Displays database schema status and provides install/update functionality
  * @package AmortizationModule
  */
@@ -19,6 +15,10 @@ use Ksfraser\HTML\Elements\TableData;
 use Ksfraser\HTML\Elements\TableHeader;
 use Ksfraser\HTML\Elements\HtmlA;
 use Ksfraser\HTML\Elements\Div;
+
+// Enable error display for debugging
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 
 global $db;
 
