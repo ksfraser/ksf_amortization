@@ -1,0 +1,55 @@
+<?php
+declare(strict_types=1);
+
+namespace Ksfraser\Amortization\Dto;
+
+/**
+ * Single row of an amortization schedule.
+ *
+ * @since 1.0.0
+ */
+class ScheduleEntryDto
+{
+    /** @var int */
+    public $paymentNumber;
+    /** @var string YYYY-MM-DD */
+    public $paymentDate;
+    /** @var float */
+    public $beginningBalance;
+    /** @var float */
+    public $paymentAmount;
+    /** @var float */
+    public $principalPayment;
+    /** @var float */
+    public $interestPayment;
+    /** @var float */
+    public $endingBalance;
+
+    /**
+     * @param array $data
+     */
+    public function __construct(array $data = [])
+    {
+        $this->paymentNumber   = (int)($data['paymentNumber'] ?? 0);
+        $this->paymentDate     = $data['paymentDate'] ?? '';
+        $this->beginningBalance= (float)($data['beginningBalance'] ?? 0.0);
+        $this->paymentAmount   = (float)($data['paymentAmount'] ?? 0.0);
+        $this->principalPayment= (float)($data['principalPayment'] ?? 0.0);
+        $this->interestPayment = (float)($data['interestPayment'] ?? 0.0);
+        $this->endingBalance   = (float)($data['endingBalance'] ?? 0.0);
+    }
+
+    /** @return array */
+    public function toArray(): array
+    {
+        return [
+            'paymentNumber'   => $this->paymentNumber,
+            'paymentDate'     => $this->paymentDate,
+            'beginningBalance'=> $this->beginningBalance,
+            'paymentAmount'   => $this->paymentAmount,
+            'principalPayment'=> $this->principalPayment,
+            'interestPayment' => $this->interestPayment,
+            'endingBalance'   => $this->endingBalance,
+        ];
+    }
+}
