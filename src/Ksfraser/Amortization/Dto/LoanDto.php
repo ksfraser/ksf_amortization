@@ -47,6 +47,12 @@ class LoanDto
     public $status;
     /** @var string|null created_at */
     public $createdAt;
+    /** @var string|null GL account for principal reduction */
+    public $loanLiabilityAccount;
+    /** @var string|null GL account for interest expense */
+    public $interestExpenseAccount;
+    /** @var string|null GL account for cash/bank credit */
+    public $cashBankAccount;
 
     /**
      * @param array $data {
@@ -78,6 +84,9 @@ class LoanDto
         $this->regularPayment    = isset($data['regularPayment']) ? (float)$data['regularPayment'] : null;
         $this->status            = $data['status'] ?? 'active';
         $this->createdAt         = $data['createdAt'] ?? null;
+        $this->loanLiabilityAccount  = $data['loanLiabilityAccount'] ?? null;
+        $this->interestExpenseAccount= $data['interestExpenseAccount'] ?? null;
+        $this->cashBankAccount       = $data['cashBankAccount'] ?? null;
     }
 
     /**
@@ -99,6 +108,9 @@ class LoanDto
             'regularPayment'    => $this->regularPayment,
             'status'            => $this->status,
             'createdAt'         => $this->createdAt,
+            'loanLiabilityAccount'  => $this->loanLiabilityAccount,
+            'interestExpenseAccount'=> $this->interestExpenseAccount,
+            'cashBankAccount'       => $this->cashBankAccount,
         ];
     }
 }

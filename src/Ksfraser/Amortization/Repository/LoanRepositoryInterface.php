@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Ksfraser\Amortization\Repository;
 
 use Ksfraser\Amortization\Dto\LoanDto;
+use Ksfraser\Amortization\Dto\LoanEventDto;
 use Ksfraser\Amortization\Dto\ScheduleEntryDto;
 use Ksfraser\Amortization\Exception\LoanNotFoundException;
 
@@ -76,4 +77,35 @@ interface LoanRepositoryInterface
      * @return ScheduleEntryDto[]
      */
     public function findSchedule(int $loanId): array;
+
+    /**
+     * Record a loan event (extra payment, skip, double payment, lump sum).
+     *
+     * @param int $loanId
+     * @param LoanEventDto $event
+     * @return int event id
+     * @throws \Exception
+     */
+    public function insertLoanEvent(int $loanId, LoanEventDto $event): int;
+
+    /**
+     * Fetch all loan events for a loan.
+     *
+     * @param int $loanId
+     * @return array<string, mixed>[] each row: id, loan_id, event_type, event_date, amount, notes
+     */
+    public function getLoanEvents(int $loanId): array;
+
+    /**
+     * Replace schedule rows on/after $fromDate with the recalculated rows.
+     * Rows before $fromDate are left untouched; existing rows from $fromDate
+     * onward are removed and the new rows inserted.
+     *
+     * @param int $loanId
+     * @param string $fromDate YYYY-MM-DD
+     * @param ScheduleEntryDto[] $newRows
+     * @return void
+     * @throws \Exception
+     */
+    public function replaceScheduleAfter(int $loanId, string $fromDate, array $newRows): void;
 }

@@ -24,6 +24,8 @@ class ScheduleEntryDto
     public $interestPayment;
     /** @var float */
     public $endingBalance;
+    /** @var bool whether this row's journal entry has been posted to the GL */
+    public $postedToGl = false;
 
     /**
      * @param array $data
@@ -37,6 +39,7 @@ class ScheduleEntryDto
         $this->principalPayment= (float)($data['principalPayment'] ?? 0.0);
         $this->interestPayment = (float)($data['interestPayment'] ?? 0.0);
         $this->endingBalance   = (float)($data['endingBalance'] ?? 0.0);
+        $this->postedToGl      = !empty($data['postedToGl']);
     }
 
     /** @return array */
@@ -50,6 +53,7 @@ class ScheduleEntryDto
             'principalPayment'=> $this->principalPayment,
             'interestPayment' => $this->interestPayment,
             'endingBalance'   => $this->endingBalance,
+            'postedToGl'      => $this->postedToGl,
         ];
     }
 }
