@@ -47,12 +47,20 @@ class LoanDto
     public $status;
     /** @var string|null created_at */
     public $createdAt;
-    /** @var string|null GL account for principal reduction */
-    public $loanLiabilityAccount;
-    /** @var string|null GL account for interest expense */
-    public $interestExpenseAccount;
-    /** @var string|null GL account for cash/bank credit */
-    public $cashBankAccount;
+    /** @var string registered account type: RESP, RRSP, TFSA, FHSP, RDSP, RRIF, other */
+    public $registeredAccountType;
+    /** @var string|null main GL for loan liability reduction (user-selected) */
+    public $mainGlLiability;
+    /** @var string|null main GL for interest expense (user-selected) */
+    public $mainGlInterest;
+    /** @var string|null main GL for cash/bank credit (user-selected) */
+    public $mainGlCash;
+    /** @var string|null calculated sub-account for liability */
+    public $subAccountLiability;
+    /** @var string|null calculated sub-account for interest */
+    public $subAccountInterest;
+    /** @var string|null calculated sub-account for cash/bank */
+    public $subAccountCash;
 
     /**
      * @param array $data {
@@ -67,6 +75,13 @@ class LoanDto
      *     @var float|null contractedPayment
      *     @var string|null status
      *     @var string|null createdAt
+     *     @var string|null registeredAccountType
+     *     @var string|null mainGlLiability
+     *     @var string|null mainGlInterest
+     *     @var string|null mainGlCash
+     *     @var string|null subAccountLiability
+     *     @var string|null subAccountInterest
+     *     @var string|null subAccountCash
      * }
      */
     public function __construct(array $data = [])
@@ -84,9 +99,13 @@ class LoanDto
         $this->regularPayment    = isset($data['regularPayment']) ? (float)$data['regularPayment'] : null;
         $this->status            = $data['status'] ?? 'active';
         $this->createdAt         = $data['createdAt'] ?? null;
-        $this->loanLiabilityAccount  = $data['loanLiabilityAccount'] ?? null;
-        $this->interestExpenseAccount= $data['interestExpenseAccount'] ?? null;
-        $this->cashBankAccount       = $data['cashBankAccount'] ?? null;
+        $this->registeredAccountType = $data['registeredAccountType'] ?? 'other';
+        $this->mainGlLiability   = $data['mainGlLiability'] ?? null;
+        $this->mainGlInterest    = $data['mainGlInterest'] ?? null;
+        $this->mainGlCash        = $data['mainGlCash'] ?? null;
+        $this->subAccountLiability = $data['subAccountLiability'] ?? null;
+        $this->subAccountInterest  = $data['subAccountInterest'] ?? null;
+        $this->subAccountCash      = $data['subAccountCash'] ?? null;
     }
 
     /**
@@ -108,9 +127,13 @@ class LoanDto
             'regularPayment'    => $this->regularPayment,
             'status'            => $this->status,
             'createdAt'         => $this->createdAt,
-            'loanLiabilityAccount'  => $this->loanLiabilityAccount,
-            'interestExpenseAccount'=> $this->interestExpenseAccount,
-            'cashBankAccount'       => $this->cashBankAccount,
+            'registeredAccountType' => $this->registeredAccountType,
+            'mainGlLiability'   => $this->mainGlLiability,
+            'mainGlInterest'    => $this->mainGlInterest,
+            'mainGlCash'        => $this->mainGlCash,
+            'subAccountLiability' => $this->subAccountLiability,
+            'subAccountInterest'  => $this->subAccountInterest,
+            'subAccountCash'      => $this->subAccountCash,
         ];
     }
 }
