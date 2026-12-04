@@ -7,6 +7,8 @@ namespace Ksfraser\Amortization\Exception;
  * Thrown when a requested loan record does not exist.
  *
  * @since 1.0.0
+ *
+ * @BABOK Related: FR-AM-001-001 (register loan)
  */
 class LoanNotFoundException extends \RuntimeException
 {

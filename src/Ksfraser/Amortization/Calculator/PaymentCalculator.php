@@ -17,6 +17,8 @@ use Ksfraser\Amortization\Exception\InvalidLoanDataException;
  * PHP 7.3 compatible.
  *
  * @since 1.0.0
+ *
+ * @BABOK Related: FR-AM-002 (schedule calculation - PMT formula)
  */
 class PaymentCalculator
 {

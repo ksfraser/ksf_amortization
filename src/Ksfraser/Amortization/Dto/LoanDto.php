@@ -18,6 +18,8 @@ namespace Ksfraser\Amortization\Dto;
  *   - borrowerType     : 'customer' | 'supplier' | 'employee' | 'other'
  *
  * @since 1.0.0
+ *
+ * @BABOK Related: FR-AM-001-001 (loan register)
  */
 class LoanDto
 {

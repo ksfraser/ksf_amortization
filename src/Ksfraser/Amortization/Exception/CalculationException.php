@@ -7,6 +7,8 @@ namespace Ksfraser\Amortization\Exception;
  * Thrown when an amortization calculation cannot be completed.
  *
  * @since 1.0.0
+ *
+ * @BABOK Related: FR-AM-002 (schedule calculation)
  */
 class CalculationException extends \RuntimeException
 {

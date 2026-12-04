@@ -7,6 +7,8 @@ namespace Ksfraser\Amortization\Dto;
  * A suffix mapping entry: account type -> display suffix + cradle-to-grave order.
  *
  * @since 1.0.0
+ *
+ * @BABOK Related: FR-AM-009-003 (suffix mapping alpha vs numeric)
  */
 class GlSuffixMapDto
 {

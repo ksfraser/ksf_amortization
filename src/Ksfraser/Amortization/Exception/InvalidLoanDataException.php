@@ -7,6 +7,8 @@ namespace Ksfraser\Amortization\Exception;
  * Thrown when amortization input data fails validation.
  *
  * @since 1.0.0
+ *
+ * @BABOK Related: FR-AM-001-001 (register loan - validation)
  */
 class InvalidLoanDataException extends \InvalidArgumentException
 {

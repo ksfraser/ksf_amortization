@@ -15,6 +15,8 @@ use Ksfraser\Amortization\Exception\InvalidLoanDataException;
  * ending balance. Final payment adjusted so ending balance reaches 0.00.
  *
  * @since 1.0.0
+ *
+ * @BABOK Related: FR-AM-002 (amortization schedule generation)
  */
 class ScheduleCalculator
 {

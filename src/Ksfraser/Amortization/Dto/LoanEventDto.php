@@ -7,6 +7,8 @@ namespace Ksfraser\Amortization\Dto;
  * A loan event (extra payment, skip payment, double payment, lump sum).
  *
  * @since 1.0.0
+ *
+ * @BABOK Related: FR-AM-005-001 (record loan event)
  */
 class LoanEventDto
 {

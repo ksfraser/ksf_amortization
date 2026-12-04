@@ -7,6 +7,8 @@ namespace Ksfraser\Amortization\Dto;
  * Single row of an amortization schedule.
  *
  * @since 1.0.0
+ *
+ * @BABOK Related: FR-AM-002 (amortization schedule generation)
  */
 class ScheduleEntryDto
 {

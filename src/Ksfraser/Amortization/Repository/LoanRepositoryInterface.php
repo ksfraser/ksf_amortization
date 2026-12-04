@@ -14,6 +14,8 @@ use Ksfraser\Amortization\Exception\LoanNotFoundException;
  * Implementations may target any data store (FA db, WordPress, etc).
  *
  * @since 1.0.0
+ *
+ * @BABOK Related: FR-AM-001-001 (loan register persistence)
  */
 interface LoanRepositoryInterface
 {

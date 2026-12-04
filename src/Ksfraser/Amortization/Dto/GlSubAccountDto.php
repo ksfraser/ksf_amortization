@@ -9,6 +9,8 @@ namespace Ksfraser\Amortization\Dto;
  * Format: {main_gl}.{person_code}.{suffix}.{instance}
  *
  * @since 1.0.0
+ *
+ * @BABOK Related: FR-AM-009-002 (calculated sub-account code)
  */
 class GlSubAccountDto
 {

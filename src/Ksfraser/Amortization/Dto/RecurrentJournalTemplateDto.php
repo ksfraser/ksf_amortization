@@ -8,6 +8,8 @@ namespace Ksfraser\Amortization\Dto;
  * each schedule row's principal / interest split to the GL.
  *
  * @since 1.0.0
+ *
+ * @BABOK Related: FR-AM-007-001 (generate recurrent journal entries)
  */
 class RecurrentJournalTemplateDto
 {
@@ -67,6 +69,8 @@ class RecurrentJournalTemplateDto
  * Single journal entry line to be posted.
  *
  * @since 1.0.0
+ *
+ * @BABOK Related: FR-AM-007-001 (generate recurrent journal entries)
  */
 class JournalEntryLineDto
 {
@@ -106,6 +110,8 @@ class JournalEntryLineDto
  * A complete journal entry (one posting date) with its lines.
  *
  * @since 1.0.0
+ *
+ * @BABOK Related: FR-AM-007-001 (generate recurrent journal entries)
  */
 class JournalEntryDto
 {
