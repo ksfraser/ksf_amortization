@@ -9,8 +9,9 @@ use Ksfraser\Amortization\Dto\GlSuffixMapDto;
 /**
  * GlSubAccountCalculator — pure calculation of sub-account GL codes.
  *
- * Given a main GL account, an account type, a suffix, and an instance number,
- * builds the full sub-account code: {mainGl}.{suffix}.{instance}.
+ * Given a main GL account, a person code, an account type, a suffix, and an
+ * instance number, builds the full sub-account code:
+ *   {mainGl}.{personCode}.{suffix}.{instance}
  *
  * Framework-agnostic: no database access.
  *
@@ -45,7 +46,6 @@ class GlSubAccountCalculator
         if ($map->suffixNumeric !== null) {
             return (string) $map->suffixNumeric;
         }
-        // No numeric suffix available; fall back to alpha if present.
         if ($map->suffixAlpha !== null && $map->suffixAlpha !== '') {
             return $map->suffixAlpha;
         }
@@ -57,35 +57,38 @@ class GlSubAccountCalculator
     /**
      * Build the full sub-account code.
      *
-     * Format: {mainGl}.{suffix}.{instance}
+     * Format: {mainGl}.{personCode}.{suffix}.{instance}
      *
      * @param string $mainGl
+     * @param string $personCode
      * @param string $suffix
      * @param int $instance
      * @return string
      */
-    public function buildCode(string $mainGl, string $suffix, int $instance): string
+    public function buildCode(string $mainGl, string $personCode, string $suffix, int $instance): string
     {
-        return sprintf('%s.%s.%d', $mainGl, $suffix, $instance);
+        return sprintf('%s.%s.%s.%d', $mainGl, $personCode, $suffix, $instance);
     }
 
     /**
-     * Full calculation: given main GL, account type, suffix map entry, and instance,
-     * return a populated GlSubAccountDto.
+     * Full calculation: given main GL, person code, account type, suffix map
+     * entry, and instance, return a populated GlSubAccountDto.
      *
      * @param string $mainGl
+     * @param string $personCode
      * @param string $accountType
      * @param GlSuffixMapDto $map
      * @param int $instance
      * @return GlSubAccountDto
      */
-    public function calculate(string $mainGl, string $accountType, GlSuffixMapDto $map, int $instance): GlSubAccountDto
+    public function calculate(string $mainGl, string $personCode, string $accountType, GlSuffixMapDto $map, int $instance): GlSubAccountDto
     {
         $suffix = $this->selectSuffix($map);
-        $fullCode = $this->buildCode($mainGl, $suffix, $instance);
+        $fullCode = $this->buildCode($mainGl, $personCode, $suffix, $instance);
 
         return new GlSubAccountDto([
             'mainGl'      => $mainGl,
+            'personCode'  => $personCode,
             'accountType' => $accountType,
             'suffix'      => $suffix,
             'instance'    => $instance,
@@ -113,26 +116,27 @@ class GlSubAccountCalculator
 interface GlSubAccountInterface
 {
     /**
-     * Calculate the sub-account code for a main GL + account type.
+     * Calculate the sub-account code for a main GL + person + account type.
      * Increments and persists the instance counter.
      *
      * @param string $mainGl
+     * @param string $personCode
      * @param string $accountType
      * @return GlSubAccountDto
      * @throws \InvalidArgumentException when the account type has no suffix mapping
      * @throws \RuntimeException when the instance counter cannot be allocated
      */
-    public function calculate(string $mainGl, string $accountType): GlSubAccountDto;
+    public function calculate(string $mainGl, string $personCode, string $accountType): GlSubAccountDto;
 
     /**
-     * Reserve (but do not increment) the next instance for a main GL + type,
-     * returning what the code would be without persisting.
+     * Reserve (peek) the next instance without persisting.
      *
      * @param string $mainGl
+     * @param string $personCode
      * @param string $accountType
      * @return GlSubAccountDto
      */
-    public function peek(string $mainGl, string $accountType): GlSubAccountDto;
+    public function peek(string $mainGl, string $personCode, string $accountType): GlSubAccountDto;
 
     /**
      * List all suffix map entries, ordered by cradle-to-grave sort order.

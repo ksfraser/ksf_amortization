@@ -21,10 +21,11 @@ class GlSubAccountCalculatorTest extends TestCase
             'suffixNumeric' => 2,
             'sortOrder' => 20,
         ]);
-        $result = $calc->calculate('1234', 'RRSP', $map, 1);
+        $result = $calc->calculate('1234', '1', 'RRSP', $map, 1);
         $this->assertSame('RRSP', $result->suffix);
-        $this->assertSame('1234.RRSP.1', $result->fullCode);
+        $this->assertSame('1234.1.RRSP.1', $result->fullCode);
         $this->assertSame(1, $result->instance);
+        $this->assertSame('1', $result->personCode);
     }
 
     public function testNumericSuffixSelectedWhenAlphaNotAllowed(): void
@@ -36,9 +37,9 @@ class GlSubAccountCalculatorTest extends TestCase
             'suffixNumeric' => 2,
             'sortOrder' => 20,
         ]);
-        $result = $calc->calculate('1234', 'RRSP', $map, 3);
+        $result = $calc->calculate('1234', '1', 'RRSP', $map, 3);
         $this->assertSame('2', $result->suffix);
-        $this->assertSame('1234.2.3', $result->fullCode);
+        $this->assertSame('1234.1.2.3', $result->fullCode);
     }
 
     public function testAlphaOnlyMapFallsBackToAlphaEvenWhenDisallowed(): void
@@ -50,9 +51,9 @@ class GlSubAccountCalculatorTest extends TestCase
             'suffixNumeric' => null,
             'sortOrder' => 30,
         ]);
-        $result = $calc->calculate('5678', 'TFSA', $map, 1);
+        $result = $calc->calculate('5678', '2', 'TFSA', $map, 1);
         $this->assertSame('TFSA', $result->suffix);
-        $this->assertSame('5678.TFSA.1', $result->fullCode);
+        $this->assertSame('5678.2.TFSA.1', $result->fullCode);
     }
 
     public function testNumericOnlyMapUsesNumericWhenAlphaAllowed(): void
@@ -64,9 +65,9 @@ class GlSubAccountCalculatorTest extends TestCase
             'suffixNumeric' => 5,
             'sortOrder' => 50,
         ]);
-        $result = $calc->calculate('9012', 'RDSP', $map, 2);
+        $result = $calc->calculate('9012', '3', 'RDSP', $map, 2);
         $this->assertSame('5', $result->suffix);
-        $this->assertSame('9012.5.2', $result->fullCode);
+        $this->assertSame('9012.3.5.2', $result->fullCode);
     }
 
     public function testNoUsableSuffixThrows(): void
@@ -79,13 +80,13 @@ class GlSubAccountCalculatorTest extends TestCase
             'suffixNumeric' => null,
             'sortOrder' => 99,
         ]);
-        $calc->calculate('1234', 'UNKNOWN', $map, 1);
+        $calc->calculate('1234', '1', 'UNKNOWN', $map, 1);
     }
 
     public function testBuildCodeFormat(): void
     {
         $calc = new GlSubAccountCalculator(true);
-        $this->assertSame('100.1.1', $calc->buildCode('100', '1', 1));
-        $this->assertSame('100.RESP.12', $calc->buildCode('100', 'RESP', 12));
+        $this->assertSame('100.1.1.1', $calc->buildCode('100', '1', '1', 1));
+        $this->assertSame('100.2.RESP.12', $calc->buildCode('100', '2', 'RESP', 12));
     }
 }

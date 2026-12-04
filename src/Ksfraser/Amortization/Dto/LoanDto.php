@@ -39,6 +39,10 @@ class LoanDto
     public $paymentsPerYear;
     /** @var int total number of payments */
     public $numberOfPayments;
+    /** @var string person / household member code (oldest=1, youngest=N) */
+    public $personCode;
+    /** @var int|null FK to household person table (age-ordered) */
+    public $personId;
     /** @var float|null contracted payment override */
     public $contractedPayment;
     /** @var float calculated regular payment */
@@ -76,6 +80,8 @@ class LoanDto
      *     @var string|null status
      *     @var string|null createdAt
      *     @var string|null registeredAccountType
+     *     @var string|null personCode oldest-to-youngest ordering within household
+     *     @var int|null personId FK to household person table
      *     @var string|null mainGlLiability
      *     @var string|null mainGlInterest
      *     @var string|null mainGlCash
@@ -95,6 +101,8 @@ class LoanDto
         $this->termYears      = (int)($data['termYears'] ?? 0);
         $this->paymentsPerYear= (int)($data['paymentsPerYear'] ?? 12);
         $this->numberOfPayments = $data['numberOfPayments'] ?? ($this->termYears * $this->paymentsPerYear);
+        $this->personCode     = $data['personCode'] ?? '';
+        $this->personId       = isset($data['personId']) ? (int)$data['personId'] : null;
         $this->contractedPayment = isset($data['contractedPayment']) ? (float)$data['contractedPayment'] : null;
         $this->regularPayment    = isset($data['regularPayment']) ? (float)$data['regularPayment'] : null;
         $this->status            = $data['status'] ?? 'active';
@@ -123,6 +131,8 @@ class LoanDto
             'termYears'         => $this->termYears,
             'paymentsPerYear'   => $this->paymentsPerYear,
             'numberOfPayments'  => $this->numberOfPayments,
+            'personCode'        => $this->personCode,
+            'personId'          => $this->personId,
             'contractedPayment' => $this->contractedPayment,
             'regularPayment'    => $this->regularPayment,
             'status'            => $this->status,

@@ -61,6 +61,14 @@ class AmortizationService
     }
 
     /**
+     * @return LoanRepositoryInterface
+     */
+    public function getLoanRepository(): LoanRepositoryInterface
+    {
+        return $this->loanRepository;
+    }
+
+    /**
      * Register a new loan, calculate its schedule, and emit GL entries.
      *
      * @param array $input {
