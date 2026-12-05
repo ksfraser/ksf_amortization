@@ -1,0 +1,28 @@
+@startuml
+title Loan Origination Sequence
+
+actor User
+participant "LoansTabController" as Controller
+participant "AmortizationManager" as Manager
+participant "AmortizationService" as Service
+participant "FaLoanRepository" as Repo
+participant "ScheduleCalculator" as Calc
+participant "GlPoster" as Poster
+
+User -> Controller: Submit loan form
+Controller -> Manager: originateLoan(input)
+Manager -> Service: originateLoan(input)
+Service -> Service: validateLoan(input)
+Service -> Calc: calculate(loan)
+Calc --> Service: regularPayment
+Service -> Repo: insert(loan)
+Repo --> Service: loanId
+Service -> Service: calculateSchedule(loan)
+Service -> Repo: insertSchedule(loanId, entries)
+Service -> Poster: postLoanOrigination(loanId, loan, entries)
+Poster --> Service: OK
+Service --> Manager: loanId
+Manager --> Controller: loanId
+Controller --> User: Display schedule + notification
+
+@enduml

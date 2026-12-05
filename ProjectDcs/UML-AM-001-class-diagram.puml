@@ -1,0 +1,129 @@
+@startuml
+title Amortization Core — Class Diagram
+
+skinparam packageStyle rectangle
+
+package "Ksfraser\\Amortization\\Dto" {
+  class LoanDto {
+    + id: int?
+    + borrowerName: string
+    + principal: float
+    + interestRate: float
+    + termYears: int
+    + paymentsPerYear: int
+    + personCode: string
+    + regularPayment: float
+    + contractedPayment: float?
+    + status: string
+    + subAccountLiability: string?
+  }
+  class ScheduleEntryDto {
+    + paymentNumber: int
+    + paymentDate: string
+    + beginningBalance: float
+    + paymentAmount: float
+    + principalPayment: float
+    + interestPayment: float
+    + endingBalance: float
+    + postedToGl: bool
+  }
+  class LoanEventDto {
+    + id: int?
+    + loanId: int
+    + eventType: string
+    + eventDate: string
+    + amount: float
+    + notes: string
+  }
+  class LoanRateDto {
+    + id: int?
+    + loanId: int
+    + effectiveDate: string
+    + interestRate: float
+    + rateType: string
+    + notes: string
+  }
+  class RecurrentJournalTemplateDto {
+    + loanId: int
+    + loanLiabilityAccount: string
+    + interestExpenseAccount: string
+    + cashBankAccount: string
+  }
+  class JournalEntryDto {
+    + postingDate: string
+    + reference: string
+    + lines: JournalEntryLineDto[]
+  }
+  class JournalEntryLineDto {
+    + account: string
+    + type: string
+    + amount: float
+    + memo: string
+  }
+}
+
+package "Ksfraser\\Amortization\\Calculator" {
+  class PaymentCalculator {
+    + calculate(principal, annualRate, frequency, n): float
+    + periodsPerYear(frequency): int
+  }
+  class ScheduleCalculator {
+    + calculate(loan): ScheduleEntryDto[]
+  }
+}
+
+package "Ksfraser\\Amortization\\Repository" {
+  <<interface>> LoanRepositoryInterface {
+    + insert(loan): int
+    + findById(id): LoanDto
+    + findAll(filters): LoanDto[]
+    + insertSchedule(loanId, entries): void
+    + findSchedule(loanId): ScheduleEntryDto[]
+    + insertLoanEvent(loanId, event): int
+    + getLoanEvents(loanId): array
+    + insertLoanRate(loanId, rate): int
+    + getLoanRates(loanId): array
+    + replaceScheduleAfter(loanId, fromDate, rows): void
+  }
+}
+
+package "Ksfraser\\Amortization\\Service" {
+  class AmortizationService {
+    + originateLoan(input): int
+    + getLoanWithSchedule(id): array
+    + listLoans(filters): LoanDto[]
+    + recordExtraPayment(loanId, date, amount, notes): void
+    + recordSkipPayment(loanId, date, amount, notes): void
+    + recordRateChange(loanId, date, rate, notes): void
+    + recordDoublePayment(loanId, date, notes): void
+    + recordLumpSumPayment(loanId, date, amount, notes): void
+  }
+  <<interface>> GlPosterInterface {
+    + postLoanOrigination(loanId, loan, schedule): void
+  }
+  <<interface>> JournalPosterInterface {
+    + postJournalEntry(loanId, entry): void
+    + postReversingEntry(loanId, row, date): void
+  }
+  class RecurrentJournalService {
+    + generateEntries(loanId, template): JournalEntryDto[]
+    + postEntries(loanId, template): int
+    + voidAndRepostFuture(loanId, template, fromDate): int
+  }
+}
+
+LoanRepositoryInterface <|.. FaLoanRepository : implements
+FaLoanRepository --> LoanDto
+FaLoanRepository --> ScheduleEntryDto
+FaLoanRepository --> LoanEventDto
+FaLoanRepository --> LoanRateDto
+
+AmortizationService --> LoanRepositoryInterface : uses
+AmortizationService --> PaymentCalculator : uses
+AmortizationService --> ScheduleCalculator : uses
+AmortizationService --> GlPosterInterface : uses
+AmortizationService --> RecurrentJournalService : uses
+RecurrentJournalService --> LoanRepositoryInterface : uses
+RecurrentJournalService --> JournalPosterInterface : uses
+
+@enduml

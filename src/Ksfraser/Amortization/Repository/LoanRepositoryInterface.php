@@ -5,6 +5,7 @@ namespace Ksfraser\Amortization\Repository;
 
 use Ksfraser\Amortization\Dto\LoanDto;
 use Ksfraser\Amortization\Dto\LoanEventDto;
+use Ksfraser\Amortization\Dto\LoanRateDto;
 use Ksfraser\Amortization\Dto\ScheduleEntryDto;
 use Ksfraser\Amortization\Exception\LoanNotFoundException;
 
@@ -110,4 +111,22 @@ interface LoanRepositoryInterface
      * @throws \Exception
      */
     public function replaceScheduleAfter(int $loanId, string $fromDate, array $newRows): void;
+
+    /**
+     * Record a variable interest rate change effective on a date.
+     *
+     * @param int $loanId
+     * @param LoanRateDto $rate
+     * @return int rate id
+     * @throws \Exception
+     */
+    public function insertLoanRate(int $loanId, LoanRateDto $rate): int;
+
+    /**
+     * Fetch all rate periods for a loan, ordered by effective_date.
+     *
+     * @param int $loanId
+     * @return array<string, mixed>[] each row: id, loan_id, effective_date, interest_rate, rate_type, notes
+     */
+    public function getLoanRates(int $loanId): array;
 }

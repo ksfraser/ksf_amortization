@@ -217,6 +217,68 @@ class AmortizationService
     }
 
     /**
+     * Record a variable interest rate change effective on a date.
+     *
+     * All future schedule rows from the effective date forward are recalculated
+     * using the new rate (and any subsequent rate changes). Past entries are
+     * left as-is. Future journal entries are voided and re-posted.
+     *
+     * @param int    $loanId
+     * @param string $effectiveDate YYYY-MM-DD
+     * @param float  $interestRate Annual interest rate %
+     * @param string $notes
+     * @return void
+     * @throws InvalidLoanDataException
+     * @throws LoanNotFoundException
+     * @throws CalculationException
+     */
+    public function recordRateChange(int $loanId, string $effectiveDate, float $interestRate, string $notes = ''): void
+    {
+        if ($interestRate < 0.0) {
+            throw new InvalidLoanDataException('interestRate cannot be negative');
+        }
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $effectiveDate)) {
+            throw new InvalidLoanDataException('effectiveDate must be YYYY-MM-DD');
+        }
+
+        $result = $this->loanRepository->findSchedule($loanId);
+        $loan = $this->loanRepository->findById($loanId);
+
+        $existingSchedule = [];
+        foreach ($result as $row) {
+            $existingSchedule[] = $row;
+        }
+
+        // Persist the rate change.
+        $rate = new \Ksfraser\Amortization\Dto\LoanRateDto([
+            'loanId'        => $loanId,
+            'effectiveDate' => $effectiveDate,
+            'interestRate'  => $interestRate,
+            'rateType'      => 'variable',
+            'notes'         => $notes,
+        ]);
+        $this->loanRepository->insertLoanRate($loanId, $rate);
+
+        // Recalculate the schedule from the effective date forward, applying
+        // the cumulative effect of all rate changes and payment events.
+        $recalculated = $this->recalculateScheduleWithRates($loan, $existingSchedule, $effectiveDate);
+        $this->loanRepository->replaceScheduleAfter($loanId, $effectiveDate, $recalculated);
+
+        // Void future unposted JEs and repost from the recalculated schedule.
+        if ($this->recurrentJournalService !== null) {
+            $template = new \Ksfraser\Amortization\Dto\RecurrentJournalTemplateDto([
+                'loanId'                => $loanId,
+                'loanLiabilityAccount'  => '',
+                'interestExpenseAccount'=> '',
+                'cashBankAccount'       => '',
+                'startDate'             => $loan->startDate,
+                'status'                => 'active',
+            ]);
+            $this->recurrentJournalService->voidAndRepostFuture($loanId, $template, $effectiveDate);
+        }
+    }
+
+    /**
      * Apply a loan event: persist it, recalculate the schedule from the event
      * date forward, and void-and-repost future journal entries.
      *
@@ -353,6 +415,116 @@ class AmortizationService
         $out = [];
         $currentDate = $nextDate;
         for ($i = $startNumber; $i <= $n; $i++) {
+            $interest = round($balance * $periodicRate, 2);
+            $isLast = ($i === $n);
+            if ($isLast) {
+                $principal = $balance;
+                $interest = round(max(0.0, $payment - $principal), 2);
+                $payment = round($principal + $interest, 2);
+            } else {
+                $principal = round($payment - $interest, 2);
+            }
+            $newBalance = round(max(0.0, $balance - $principal), 2);
+
+            $out[] = new ScheduleEntryDto([
+                'paymentNumber'  => $i,
+                'paymentDate'    => $currentDate->format('Y-m-d'),
+                'beginningBalance'=> round($balance, 2),
+                'paymentAmount'  => round($payment, 2),
+                'principalPayment'=> round($principal, 2),
+                'interestPayment' => $interest,
+                'endingBalance'  => $newBalance,
+                'postedToGl'     => false,
+            ]);
+
+            $balance = $newBalance;
+            $currentDate->modify('+' . $daysPerPeriod . ' days');
+        }
+
+        return $out;
+    }
+
+    /**
+     * Recalculate the schedule from $effectiveDate forward, applying all rate
+     * changes and payment events on or before each payment date.
+     *
+     * For each future payment date, the applicable rate is the most recent
+     * rate change on or before that date. The payment amount stays as-is
+     * (contracted or original); only the interest/principal split changes.
+     *
+     * @param LoanDto                       $loan
+     * @param ScheduleEntryDto[]            $existingSchedule
+     * @param string                        $effectiveDate
+     * @return ScheduleEntryDto[]
+     * @throws InvalidLoanDataException
+     * @throws CalculationException
+     */
+    private function recalculateScheduleWithRates(LoanDto $loan, array $existingSchedule, string $effectiveDate): array
+    {
+        $periodsPerYear = $loan->paymentsPerYear;
+        $n = $loan->numberOfPayments;
+        $payment = $loan->contractedPayment !== null
+            ? round((float)$loan->contractedPayment, 2)
+            : $this->scheduleCalculator->calculate($loan->principal, $loan->interestRate, 'monthly', $n);
+
+        // Find the base row just before the effective date.
+        $baseRow = null;
+        foreach ($existingSchedule as $row) {
+            if ($row->paymentDate <= $effectiveDate) {
+                $baseRow = $row;
+            } else {
+                break;
+            }
+        }
+
+        if ($baseRow === null) {
+            $balance = $loan->principal;
+            $nextDate = new \DateTime($loan->startDate);
+            $startNumber = 1;
+        } else {
+            $balance = (float)$baseRow->endingBalance;
+            $nextDate = (new \DateTime($baseRow->paymentDate))
+                ->modify('+' . (int)round(365.0 / $periodsPerYear) . ' days');
+            $startNumber = (int)$baseRow->paymentNumber + 1;
+        }
+
+        // Apply cumulative events on/before effectiveDate.
+        $events = $this->loanRepository->getLoanEvents($loan->id);
+        foreach ($events as $event) {
+            if (!isset($event['event_date']) || $event['event_date'] > $effectiveDate) {
+                continue;
+            }
+            $amt = (float)($event['amount'] ?? 0.0);
+            if ($event['event_type'] === 'extra') {
+                $balance -= $amt;
+            } elseif ($event['event_type'] === 'skip') {
+                $balance += $amt;
+            }
+        }
+        $balance = round(max(0.0, $balance), 2);
+
+        if ($balance <= 0.0) {
+            return [];
+        }
+
+        $rates = $this->loanRepository->getLoanRates($loan->id);
+        $daysPerPeriod = (int)round(365.0 / $periodsPerYear);
+        $remaining = $n - ($startNumber - 1);
+        $remaining = max(1, $remaining);
+
+        $out = [];
+        $currentDate = $nextDate;
+        for ($i = $startNumber; $i <= $n; $i++) {
+            // Find the most recent rate on or before this payment date.
+            $applicableRate = $loan->interestRate;
+            foreach ($rates as $rateRow) {
+                if (!isset($rateRow['effective_date']) || $rateRow['effective_date'] > $currentDate->format('Y-m-d')) {
+                    continue;
+                }
+                $applicableRate = (float)($rateRow['interest_rate'] ?? $loan->interestRate);
+            }
+
+            $periodicRate = ($applicableRate / 100.0) / $periodsPerYear;
             $interest = round($balance * $periodicRate, 2);
             $isLast = ($i === $n);
             if ($isLast) {

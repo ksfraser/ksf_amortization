@@ -1,0 +1,36 @@
+@startuml
+title Variable Rate Change Sequence
+
+actor User
+participant "LoansTabController" as Controller
+participant "AmortizationManager" as Manager
+participant "AmortizationService" as Service
+participant "FaLoanRepository" as Repo
+participant "RecurrentJournalService" as Journal
+participant "JournalPoster" as Poster
+
+User -> Controller: Submit rate change (date, new rate)
+Controller -> Manager: recordRateChange(loanId, date, rate, notes)
+Manager -> Service: recordRateChange(loanId, date, rate, notes)
+Service -> Repo: insertLoanRate(loanId, rate)
+Repo --> Service: rateId
+Service -> Repo: findSchedule(loanId)
+Repo --> Service: schedule
+Service -> Repo: getLoanEvents(loanId)
+Repo --> Service: events
+Service -> Repo: getLoanRates(loanId)
+Repo --> Service: rates
+Service --> Service: recalculateScheduleWithRates()
+Service -> Repo: replaceScheduleAfter(loanId, date, newRows)
+Repo --> Service: OK
+Service -> Journal: voidAndRepostFuture(loanId, template, date)
+Journal -> Poster: postReversingEntry(loanId, row, date)
+Poster --> Journal: OK
+Journal -> Poster: postJournalEntry(loanId, entry)
+Poster --> Journal: OK
+Journal --> Service: posted count
+Service --> Manager: OK
+Manager --> Controller: OK
+Controller --> User: Display recalculated schedule
+
+@enduml
