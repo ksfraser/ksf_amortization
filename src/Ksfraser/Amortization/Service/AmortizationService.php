@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Ksfraser\Amortization\Service;
 
+use Ksfraser\Amortization\Calculator\PaymentCalculator;
 use Ksfraser\Amortization\Calculator\ScheduleCalculator;
 use Ksfraser\Amortization\Dto\LoanDto;
 use Ksfraser\Amortization\Dto\ScheduleEntryDto;
@@ -360,7 +361,7 @@ class AmortizationService
         $rate = $loan->interestRate;
         $payment = $loan->contractedPayment !== null
             ? round((float)$loan->contractedPayment, 2)
-            : $this->scheduleCalculator->calculate($loan->principal, $rate, 'monthly', $n);
+            : (new PaymentCalculator())->calculate($loan->principal, $rate, 'monthly', $n);
 
         // Find the base row just before the event date.
         $baseRow = null;
@@ -410,7 +411,7 @@ class AmortizationService
         $remaining = $n - ($startNumber - 1);
         $remaining = max(1, $remaining);
 
-        $payment = $this->scheduleCalculator->calculate($balance, $rate, 'monthly', $remaining);
+        $payment = (new PaymentCalculator())->calculate($balance, $rate, 'monthly', $remaining);
 
         $out = [];
         $currentDate = $nextDate;
@@ -465,7 +466,7 @@ class AmortizationService
         $n = $loan->numberOfPayments;
         $payment = $loan->contractedPayment !== null
             ? round((float)$loan->contractedPayment, 2)
-            : $this->scheduleCalculator->calculate($loan->principal, $loan->interestRate, 'monthly', $n);
+            : (new PaymentCalculator())->calculate($loan->principal, $loan->interestRate, 'monthly', $n);
 
         // Find the base row just before the effective date.
         $baseRow = null;
@@ -592,15 +593,3 @@ class AmortizationService
  *
  * @since 1.0.0
  */
-interface GlPosterInterface
-{
-    /**
-     * Post loan origination journal entries.
-     *
-     * @param int    $loanId
-     * @param LoanDto $loan
-     * @param ScheduleEntryDto[] $schedule
-     * @return void
-     */
-    public function postLoanOrigination(int $loanId, LoanDto $loan, array $schedule): void;
-}

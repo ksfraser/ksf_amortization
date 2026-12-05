@@ -4,7 +4,8 @@
          bootstrap="tests/bootstrap.php"
          colors="false"
          stopOnFailure="false"
-         verbose="true">
+         verbose="true"
+         coverageEnable="true">
     <testsuites>
         <testsuite name="Unit">
             <directory>tests/Unit</directory>
@@ -14,4 +15,13 @@
         <ini name="error_reporting" value="-1"/>
         <ini name="display_errors" value="1"/>
     </php>
+    <coverage>
+        <include>
+            <directory>./src</directory>
+        </include>
+        <report>
+            <text outputFile="php://stdout"/>
+            <html outputDirectory="build/coverage"/>
+        </report>
+    </coverage>
 </phpunit>
