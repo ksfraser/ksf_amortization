@@ -1,5 +1,7 @@
 # UAT-AM-001 — Register a Loan
 
+@BABOK Related: UC-AM-001-001, BR-AM-001, FR-AM-001-001
+
 **Objective:** Verify a user can register a new loan with all required fields and the system calculates the amortization schedule.
 
 **Preconditions:**

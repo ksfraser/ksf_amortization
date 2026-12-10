@@ -1,5 +1,7 @@
 # UAT-AM-003 — Record Extra Payment
 
+@BABOK Related: UC-AM-005-001, BR-AM-005, FR-AM-005-001
+
 **Objective:** Verify an extra (principal-only) payment recalculates the schedule and voids/reposts future JEs.
 
 **Preconditions:**

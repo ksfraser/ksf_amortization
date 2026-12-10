@@ -1,5 +1,7 @@
 # UAT-AM-008 — Export CSV Reports
 
+@BABOK Related: UC-AM-001-001, BR-AM-001, FR-AM-001-001
+
 **Objective:** Verify CSV export of loan register and amortization schedule.
 
 **Preconditions:**

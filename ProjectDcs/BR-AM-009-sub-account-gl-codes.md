@@ -45,3 +45,8 @@ combination. The first loan using main GL 1234 for person 1 with type RRSP gets
 
 The calculated sub-account code is stored on the loan record for each GL role
 and is not user-editable.
+
+## Relationships
+
+**Use Cases:** `ksf_Amortization/ProjectDcs/UC-AM-009-001-calculate-sub-account-gl-codes.md`
+**Tests:** UAT-AM-011

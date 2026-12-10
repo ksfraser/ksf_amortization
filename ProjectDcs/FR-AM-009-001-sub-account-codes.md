@@ -26,3 +26,8 @@ The system shall respect the `ksf_amortization_allow_alpha` system preference:
 
 The calculated sub-account code shall be stored on the loan record for each GL
 role and shall not be user-editable.
+
+## Relationships
+
+**Use Cases:** `ksf_Amortization/ProjectDcs/UC-AM-009-001-calculate-sub-account-gl-codes.md`
+**Tests:** UAT-AM-011

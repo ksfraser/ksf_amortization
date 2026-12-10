@@ -1,5 +1,7 @@
 # UAT-AM-002 — View Loan Register
 
+@BABOK Related: UC-AM-001-001, BR-AM-001, FR-AM-001-001
+
 **Objective:** Verify the loan register lists all loans with pagination and sub-account GL codes.
 
 **Preconditions:**

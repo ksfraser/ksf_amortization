@@ -1,5 +1,7 @@
 # UAT-AM-010 — Security Area Enforcement
 
+@BABOK Related: UC-AM-001-001, BR-AM-001, FR-AM-001-001
+
 **Objective:** Verify SA_AMORTIZATION_VIEW and SA_AMORTIZATION_MANAGE control access.
 
 **Preconditions:**

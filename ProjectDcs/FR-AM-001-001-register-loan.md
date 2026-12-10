@@ -23,3 +23,8 @@ rate, status, regular payment) with pagination and search.
 
 The system shall display the amortization schedule for a selected loan, one row
 per payment, with a running balance.
+
+## Relationships
+
+**Use Cases:** `ksf_Amortization/ProjectDcs/UC-AM-001-001-register-and-maintain-a-loan.md`
+**Tests:** UAT-AM-001, UAT-AM-002, UAT-AM-008, UAT-AM-009, UAT-AM-010

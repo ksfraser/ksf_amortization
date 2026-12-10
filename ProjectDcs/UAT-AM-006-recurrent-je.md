@@ -1,5 +1,7 @@
 # UAT-AM-006 — Generate and Post Recurrent Journal Entries
 
+@BABOK Related: UC-AM-007-001, BR-AM-005, FR-AM-007-001
+
 **Objective:** Verify recurrent JEs are generated with correct principal/interest split and posted to GL.
 
 **Preconditions:**

@@ -38,3 +38,8 @@ The user shall be able to select (or create) the related GL accounts:
 - loan liability account,
 - interest expense account,
 - cash / bank account.
+
+## Relationships
+
+**Use Cases:** `ksf_Amortization/ProjectDcs/UC-AM-001-001-register-and-maintain-a-loan.md`
+**Tests:** UAT-AM-001, UAT-AM-002, UAT-AM-008, UAT-AM-009, UAT-AM-010

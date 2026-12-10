@@ -29,3 +29,8 @@ When a loan event changes future schedule rows, the system shall:
 2. Re-post regenerated journal entries from the recalculated schedule.
 
 Past (already-due) entries are left as-is.
+
+## Relationships
+
+**Use Cases:** `ksf_Amortization/ProjectDcs/UC-AM-007-001-recurrent-journal-entries.md`
+**Tests:** UAT-AM-006, UAT-AM-007

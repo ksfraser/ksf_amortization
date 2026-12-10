@@ -42,3 +42,8 @@ first RRSP loan is `1234.5.RRSP.1`.
 The system maintains a household persons table (`0_ksf_amortization_persons`)
 recording each member's household, person code, name, and birth date. Birth date
 drives the initial oldest-to-youngest ordering at household creation.
+
+## Relationships
+
+**Use Cases:** `ksf_Amortization/ProjectDcs/UC-AM-010-001-assign-person-codes.md`
+**Tests:** UAT-AM-012

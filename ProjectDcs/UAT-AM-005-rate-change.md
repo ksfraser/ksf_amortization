@@ -1,5 +1,7 @@
 # UAT-AM-005 — Variable Interest Rate Change
 
+@BABOK Related: UC-AM-005-001, BR-AM-005, FR-AM-005-001
+
 **Objective:** Verify a rate change recalculates future interest/principal split and voids/reposts JEs.
 
 **Preconditions:**

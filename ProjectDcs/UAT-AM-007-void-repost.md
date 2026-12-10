@@ -1,5 +1,7 @@
 # UAT-AM-007 — Void and Re-Post on Schedule Change
 
+@BABOK Related: UC-AM-007-001, BR-AM-005, FR-AM-007-001
+
 **Objective:** Verify an extra payment triggers void-and-repost of future JEs.
 
 **Preconditions:**

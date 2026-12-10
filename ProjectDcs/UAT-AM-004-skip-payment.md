@@ -1,5 +1,7 @@
 # UAT-AM-004 — Record Skip Payment
 
+@BABOK Related: UC-AM-005-001, BR-AM-005, FR-AM-005-001
+
 **Objective:** Verify a skipped payment adds the amount back to the balance and extends the schedule.
 
 **Preconditions:**

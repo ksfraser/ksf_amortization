@@ -19,3 +19,8 @@ The person code shall appear as the second segment of each sub-account GL code:
 The system shall maintain `0_ksf_amortization_persons` recording each member's
 household, person code, name, birth date, and active status. Birth date drives
 the initial oldest-to-youngest ordering at household creation.
+
+## Relationships
+
+**Use Cases:** `ksf_Amortization/ProjectDcs/UC-AM-010-001-assign-person-codes.md`
+**Tests:** UAT-AM-012

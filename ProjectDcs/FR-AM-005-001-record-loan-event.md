@@ -33,3 +33,8 @@ This is treated as an extra payment equal to one regular payment.
 
 A user shall be able to record an annual lump-sum payment. This is treated as
 an extra payment; it recurs annually if desired.
+
+## Relationships
+
+**Use Cases:** `ksf_Amortization/ProjectDcs/UC-AM-005-001-record-loan-events.md`
+**Tests:** UAT-AM-003, UAT-AM-004, UAT-AM-005
