@@ -28,7 +28,19 @@ class LoanDto
     /** @var string */
     public $borrowerName;
     /** @var string */
+    public $loanName;
+    /** @var string */
+    public $loanNickname;
+    /** @var string */
     public $borrowerType;
+    /** @var string entity type: customer | supplier | employee | user | internal */
+    public $entityType;
+    /** @var string direction: entity_to_us | us_to_entity */
+    public $borrowerDirection;
+    /** @var string loan type: auto | mortgage | other */
+    public $loanType;
+    /** @var string interest method: simple | compound | mortgage_2x */
+    public $interestMethod;
     /** @var string YYYY-MM-DD */
     public $startDate;
     /** @var float annual interest rate % */
@@ -69,10 +81,12 @@ class LoanDto
     public $subAccountCash;
 
     /**
-     * @param array $data {
-     *     @var int|null id
-     *     @var string borrowerName
-     *     @var string borrowerType
+ * @param array $data {
+ *     @var int|null id
+ *     @var string borrowerName
+ *     @var string loanName
+ *     @var string loanNickname
+ *     @var string borrowerType
      *     @var string startDate
      *     @var float interestRate
      *     @var float principal
@@ -82,21 +96,31 @@ class LoanDto
      *     @var string|null status
      *     @var string|null createdAt
      *     @var string|null registeredAccountType
-     *     @var string|null personCode oldest-to-youngest ordering within household
-     *     @var int|null personId FK to household person table
-     *     @var string|null mainGlLiability
-     *     @var string|null mainGlInterest
-     *     @var string|null mainGlCash
-     *     @var string|null subAccountLiability
-     *     @var string|null subAccountInterest
-     *     @var string|null subAccountCash
-     * }
+ *     @var string|null personCode oldest-to-youngest ordering within household
+ *     @var int|null personId FK to household person table
+ *     @var string|null entityType customer | supplier | employee | user | internal
+ *     @var string|null borrowerDirection entity_to_us | us_to_entity
+ *     @var string|null loanType auto | mortgage | other
+ *     @var string|null interestMethod simple | compound | mortgage_2x
+ *     @var string|null mainGlLiability
+ *     @var string|null mainGlInterest
+ *     @var string|null mainGlCash
+ *     @var string|null subAccountLiability
+ *     @var string|null subAccountInterest
+ *     @var string|null subAccountCash
+ * }
      */
     public function __construct(array $data = [])
     {
         $this->id             = $data['id'] ?? null;
         $this->borrowerName   = $data['borrowerName'] ?? '';
+        $this->loanName       = $data['loanName'] ?? '';
+        $this->loanNickname   = $data['loanNickname'] ?? '';
         $this->borrowerType   = $data['borrowerType'] ?? 'other';
+        $this->entityType     = $data['entityType'] ?? '';
+        $this->borrowerDirection = $data['borrowerDirection'] ?? '';
+        $this->loanType       = $data['loanType'] ?? 'other';
+        $this->interestMethod = $data['interestMethod'] ?? 'simple';
         $this->startDate      = $data['startDate'] ?? '';
         $this->interestRate   = (float)($data['interestRate'] ?? 0.0);
         $this->principal      = (float)($data['principal'] ?? 0.0);
@@ -126,7 +150,13 @@ class LoanDto
         return [
             'id'                => $this->id,
             'borrowerName'      => $this->borrowerName,
+            'loanName'          => $this->loanName,
+            'loanNickname'      => $this->loanNickname,
             'borrowerType'      => $this->borrowerType,
+            'entityType'        => $this->entityType,
+            'borrowerDirection' => $this->borrowerDirection,
+            'loanType'          => $this->loanType,
+            'interestMethod'    => $this->interestMethod,
             'startDate'         => $this->startDate,
             'interestRate'      => $this->interestRate,
             'principal'         => $this->principal,
